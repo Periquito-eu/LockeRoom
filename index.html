@@ -1,0 +1,401 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LockerRoom</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-tshirt"></i>
+                <h1>LockerRoom</h1>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="locker">
+                <i class="fas fa-tshirt desktop-icon"></i>
+                <i class="fas fa-tshirt mobile-icon"></i>
+                <span>Armario</span>
+            </button>
+            <button class="tab-btn" data-tab="wishlist">
+                <i class="fas fa-heart"></i>
+                <span>Wishlist</span>
+            </button>
+            <button class="tab-btn" data-tab="outfits">
+                <i class="fas fa-palette"></i>
+                <span>Outfits</span>
+            </button>
+            <button class="tab-btn" data-tab="settings">
+                <i class="fas fa-cog"></i>
+                <span>Ajustes</span>
+            </button>
+        </nav>
+
+        <main class="main-content">
+            <!-- Locker Tab -->
+            <section class="tab-content active" id="locker-tab">
+                <div class="tab-header">
+                    <h2>Mi Armario</h2>
+                    <button class="add-btn" id="add-item-btn">
+                        <i class="fas fa-plus"></i>
+                        Agregar Prenda
+                    </button>
+                </div>
+                
+                <div class="filters">
+                    <select id="category-filter">
+                        <option value="">Todas las categorías</option>
+                        <option value="camisetas">Camisetas</option>
+                        <option value="pantalones">Pantalones</option>
+                        <option value="calzado">Calzado</option>
+                        <option value="chaquetas">Chaquetas</option>
+                        <option value="accesorios">Accesorios</option>
+                    </select>
+                    
+                    <select id="season-filter">
+                        <option value="">Todas las estaciones</option>
+                        <option value="primavera">Primavera</option>
+                        <option value="verano">Verano</option>
+                        <option value="otoño">Otoño</option>
+                        <option value="invierno">Invierno</option>
+                    </select>
+                    
+                    <input type="text" id="search-input" placeholder="Buscar prendas...">
+                </div>
+
+                <div class="items-grid" id="locker-items">
+                    <!-- Items will be added dynamically -->
+                </div>
+            </section>
+
+            <!-- Wishlist Tab -->
+            <section class="tab-content" id="wishlist-tab">
+                <div class="tab-header">
+                    <h2>Lista de Deseos</h2>
+                    <button class="add-btn" id="add-wish-btn">
+                        <i class="fas fa-plus"></i>
+                        Agregar Deseo
+                    </button>
+                </div>
+                
+                <div class="filters">
+                    <select id="wish-category-filter">
+                        <option value="">Todas las categorías</option>
+                        <option value="camisetas">Camisetas</option>
+                        <option value="pantalones">Pantalones</option>
+                        <option value="calzado">Calzado</option>
+                        <option value="chaquetas">Chaquetas</option>
+                        <option value="accesorios">Accesorios</option>
+                    </select>
+                    
+                    <select id="priority-filter">
+                        <option value="">Todas las prioridades</option>
+                        <option value="10">10 - Imprescindible</option>
+                        <option value="8-9">8-9 - Muy deseado</option>
+                        <option value="6-7">6-7 - Deseado</option>
+                        <option value="1-5">1-5 - Interesante</option>
+                    </select>
+                </div>
+
+                <div class="items-grid" id="wishlist-items">
+                    <!-- Wishlist items will be added dynamically -->
+                </div>
+            </section>
+
+            <!-- Outfits Tab -->
+            <section class="tab-content" id="outfits-tab">
+                <div class="tab-header">
+                    <h2>Mis Outfits</h2>
+                    <div class="tab-actions">
+                        <button class="add-btn ai-btn" id="ai-chat-btn">
+                            <i class="fas fa-robot"></i>
+                            IA
+                        </button>
+                        <button class="add-btn" id="create-outfit-btn">
+                            <i class="fas fa-plus"></i>
+                            Crear Outfit
+                        </button>
+                    </div>
+                </div>
+
+                <div class="outfits-grid" id="outfits-items">
+                    <!-- Outfits will be added dynamically -->
+                </div>
+            </section>
+
+            <!-- Settings Tab -->
+            <section class="tab-content" id="settings-tab">
+                <div class="tab-header">
+                    <h2>Ajustes</h2>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Tema</h3>
+                    <div class="setting-item">
+                        <label for="theme-selector">Apariencia</label>
+                        <select id="theme-selector">
+                            <option value="light">Claro</option>
+                            <option value="dark">Oscuro</option>
+                            <option value="auto">Automático</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Datos</h3>
+                    <div class="setting-item">
+                        <button class="btn-primary" id="export-data">
+                            <i class="fas fa-download"></i>
+                            Exportar Armario
+                        </button>
+                        <p class="setting-description">Descarga todos tus datos como archivo JSON</p>
+                    </div>
+                    <div class="setting-item">
+                        <input type="file" id="import-file" accept=".json" style="display: none;">
+                        <button class="btn-secondary" id="import-data">
+                            <i class="fas fa-upload"></i>
+                            Importar Armario
+                        </button>
+                        <p class="setting-description">Importa datos desde un archivo JSON</p>
+                    </div>
+                    <div class="setting-item">
+                        <button class="btn-danger" id="clear-data">
+                            <i class="fas fa-trash"></i>
+                            Borrar Todos los Datos
+                        </button>
+                        <p class="setting-description">Elimina permanentemente todo el contenido</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Add Item Modal -->
+        <div class="modal" id="add-item-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Agregar Prenda</h3>
+                    <button class="close-btn" id="close-item-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="add-item-form">
+                    <div class="form-group">
+                        <label for="item-name">Nombre *</label>
+                        <input type="text" id="item-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="item-image">Foto</label>
+                        <input type="file" id="item-image" accept="image/*">
+                        <div class="image-preview" id="item-image-preview"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="item-category">Categoría *</label>
+                        <select id="item-category" required>
+                            <option value="">Seleccionar categoría</option>
+                            <option value="camisetas">Camisetas</option>
+                            <option value="pantalones">Pantalones</option>
+                            <option value="calzado">Calzado</option>
+                            <option value="chaquetas">Chaquetas</option>
+                            <option value="accesorios">Accesorios</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="item-color">Color</label>
+                            <input type="color" id="item-color">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="item-season">Estación</label>
+                            <select id="item-season">
+                                <option value="">No especificar</option>
+                                <option value="primavera">Primavera</option>
+                                <option value="verano">Verano</option>
+                                <option value="otoño">Otoño</option>
+                                <option value="invierno">Invierno</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="item-brand">Marca</label>
+                        <input type="text" id="item-brand" placeholder="Opcional">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="item-notes">Notas</label>
+                        <textarea id="item-notes" placeholder="Cualquier información adicional..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancel-item-btn">Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Wish Modal -->
+        <div class="modal" id="add-wish-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Agregar a Wishlist</h3>
+                    <button class="close-btn" id="close-wish-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="add-wish-form">
+                    <div class="form-group">
+                        <label for="wish-name">Nombre *</label>
+                        <input type="text" id="wish-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="wish-image">Foto</label>
+                        <input type="file" id="wish-image" accept="image/*">
+                        <div class="image-preview" id="wish-image-preview"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="wish-category">Categoría *</label>
+                        <select id="wish-category" required>
+                            <option value="">Seleccionar categoría</option>
+                            <option value="camisetas">Camisetas</option>
+                            <option value="pantalones">Pantalones</option>
+                            <option value="calzado">Calzado</option>
+                            <option value="chaquetas">Chaquetas</option>
+                            <option value="accesorios">Accesorios</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="wish-link">Enlace/Dónde encontrar</label>
+                        <input type="url" id="wish-link" placeholder="https://...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="wish-priority">Prioridad (1-10) *</label>
+                        <input type="range" id="wish-priority" min="1" max="10" value="5" required>
+                        <div class="priority-display">
+                            <span id="priority-value">5</span>/10
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="wish-notes">Notas</label>
+                        <textarea id="wish-notes" placeholder="Por qué lo quieres, dónde lo viste, etc..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancel-wish-btn">Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Create Outfit Modal -->
+        <div class="modal" id="create-outfit-modal">
+            <div class="modal-content outfit-modal">
+                <div class="modal-header">
+                    <h3>Crear Outfit</h3>
+                    <button class="close-btn" id="close-outfit-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="create-outfit-form">
+                    <div class="form-group">
+                        <label for="outfit-name">Nombre del Outfit *</label>
+                        <input type="text" id="outfit-name" required>
+                    </div>
+                    
+                    <div class="outfit-builder">
+                        <div class="available-items">
+                            <h4>Prendas Disponibles</h4>
+                            <div class="category-section">
+                                <h5>Camisetas</h5>
+                                <div class="items-list" id="available-camisetas"></div>
+                            </div>
+                            <div class="category-section">
+                                <h5>Pantalones</h5>
+                                <div class="items-list" id="available-pantalones"></div>
+                            </div>
+                            <div class="category-section">
+                                <h5>Calzado</h5>
+                                <div class="items-list" id="available-calzado"></div>
+                            </div>
+                            <div class="category-section">
+                                <h5>Chaquetas</h5>
+                                <div class="items-list" id="available-chaquetas"></div>
+                            </div>
+                            <div class="category-section">
+                                <h5>Accesorios</h5>
+                                <div class="items-list" id="available-accesorios"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="selected-items">
+                            <h4>Outfit Seleccionado</h4>
+                            <div class="outfit-preview" id="outfit-preview">
+                                <p class="empty-state">Selecciona prendas para crear tu outfit</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancel-outfit-btn">Cancelar</button>
+                        <button type="submit" class="btn-primary">Crear Outfit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- AI Chat Modal -->
+        <div class="modal" id="ai-chat-modal">
+            <div class="modal-content chat-modal">
+                <div class="modal-header">
+                    <h3>Asistente de Outfits IA</h3>
+                    <button class="close-btn" id="close-chat-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="ai-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>¡Hola! Soy tu asistente de moda. Puedo ayudarte a crear outfits basándome en tu armario y wishlist. Cuéntame qué tipo de outfit estás buscando o para qué ocasión lo necesitas.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <div class="chat-input">
+                            <input type="text" id="chat-input" placeholder="Pregunta sobre outfits, tu ropa o pide sugerencias...">
+                            <button id="send-message" disabled>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
